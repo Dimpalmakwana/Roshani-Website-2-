@@ -1,0 +1,152 @@
+/* Minimal React integration helpers — keeps original roshani.net CSS untouched */
+
+.route-wrapper {
+  min-height: 100vh;
+}
+
+/* Ensure header logo image matches live layout cleanly */
+header .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Ensure details/summary transitions and spacing in Services software cards */
+#page-services {
+  padding-top: 118px;
+  background: var(--bg2);
+}
+
+#page-blogs {
+  padding-top: 118px;
+  background: var(--bg2);
+}
+
+#page-faq {
+  padding-top: 118px;
+}
+
+/* Show #det and #blog-det when rendered directly via React Router */
+#det.is-react-page,
+#blog-det.is-react-page,
+#page-contact.is-react-page {
+  display: block;
+}
+
+/* Keep contact page full-bleed without header/footer */
+#page-contact.iq-page {
+  min-height: 100vh;
+}
+
+/* Course detail spacing */
+#det .w {
+  padding-top: 118px;
+  padding-bottom: 80px;
+}
+
+#blog-det .w {
+  padding-top: 118px;
+  padding-bottom: 80px;
+}
+
+/* Ensure custom cursor does not break touch devices or obscure clicks */
+#cur,
+#cr {
+  pointer-events: none;
+}
+
+/* Ensure masked heading font fallback matches live */
+#mh {
+  text-align: center;
+}
+
+/* Fix bootstrap reboot interfering with footer list padding or buttons */
+footer ul {
+  padding-left: 0;
+  margin-bottom: 0;
+}
+
+/* Ensure auth screen works cleanly as a standalone React route */
+.auth-screen.is-page-open {
+  display: grid;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.auth-screen .auth-right {
+  position: relative;
+}
+
+.auth-screen .auth-close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--ln);
+  background: var(--card);
+  color: var(--tx);
+  font-size: 1.5rem;
+  line-height: 1;
+  text-decoration: none;
+  z-index: 5;
+  transition: border-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.auth-screen .auth-close:hover {
+  border-color: var(--or);
+  color: var(--or);
+  transform: scale(1.05);
+}
+
+/* Smooth reveal visibility when routed directly */
+.page-view .rv {
+  opacity: 1;
+  transform: none;
+}
+
+/* Keep home service carousel arrows clear of card titles on desktop */
+.home-service-arrow {
+  z-index: 4;
+}
+
+@media (min-width: 1120px) {
+  .home-service-arrow--prev {
+    left: -26px;
+  }
+
+  .home-service-arrow--next {
+    right: -26px;
+  }
+}
+
+/* Mobile hero readability while preserving exact borderless layout */
+@media (max-width: 640px) {
+  #hero .hb-copy {
+    position: relative;
+    z-index: 2;
+    text-shadow: 0 1px 16px rgba(246, 240, 228, 0.95);
+  }
+}
+
+/* Back-to-top visible state */
+#top {
+  cursor: pointer;
+}
+
+/* Toolbox popup visible state */
+.tb-popup[hidden] {
+  display: none !important;
+}
+
+/* Avoid stray horizontal overflow at mobile sizes */
+html,
+body,
+#root {
+  max-width: 100%;
+  overflow-x: clip;
+}
